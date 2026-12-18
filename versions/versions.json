@@ -166,6 +166,10 @@
           "pattern": "\"pypdf=={version}\""
         },
         {
+          "path": "packages/app/src/open_brain/services/catalog.py",
+          "pattern": "\"pypdf\": \"=={version}\""
+        },
+        {
           "path": "uv.lock",
           "pattern": "name = \"pypdf\"\nversion = \"{version}\"",
           "sync": false

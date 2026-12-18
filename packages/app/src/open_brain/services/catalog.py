@@ -155,7 +155,7 @@ def build_catalog(
                     "open-brain-source": "open_brain_connectors.runtime.source_cli:run_cli",
                     "open-brain-outbox": "open_brain_connectors.outbox.cli:run_cli",
                 },
-                {"open-brain-engine": "==0.2.5", "pypdf": "==6.18.1"},
+                {"open-brain-engine": "==0.2.5", "pypdf": "==7.3.1"},
             ),
             (
                 "open-brain-collector",
