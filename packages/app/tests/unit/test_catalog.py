@@ -4,6 +4,7 @@ import importlib.metadata
 import io
 import json
 import sys
+import tomllib
 import uuid
 from pathlib import Path
 from types import SimpleNamespace
@@ -370,6 +371,35 @@ def test_missing_and_mismatched_distribution_metadata_fail_closed() -> None:
     )
     engine = cast(list[dict[str, object]], malformed_payload["packages"])[1]
     assert engine["dependency_compatible"] is False
+
+
+def test_connectors_catalog_declares_the_pypdf_the_package_pins() -> None:
+    pyproject = Path(__file__).resolve().parents[4] / "packages/connectors/pyproject.toml"
+    requirements = tuple(tomllib.loads(pyproject.read_text("utf-8"))["project"]["dependencies"])
+    (pypdf_pin,) = (item for item in requirements if item.startswith("pypdf=="))
+    versions = {
+        "open-brain-connectors": "0.2.5",
+        "open-brain-engine": "0.2.5",
+        "pypdf": pypdf_pin.removeprefix("pypdf=="),
+    }
+
+    def lookup(name: str) -> Any:
+        if name not in versions:
+            raise importlib.metadata.PackageNotFoundError(name)
+        return SimpleNamespace(
+            version=versions[name],
+            entry_points=(),
+            requires=requirements if name == "open-brain-connectors" else (),
+        )
+
+    payload = _catalog(distribution_lookup=lookup, entry_points=())
+    connectors = next(
+        item
+        for item in cast(list[dict[str, object]], payload["packages"])
+        if item["name"] == "open-brain-connectors"
+    )
+    assert connectors["declared_dependencies_match"] is True
+    assert connectors["dependency_compatible"] is True
 
 
 @pytest.mark.parametrize(
