@@ -5,7 +5,10 @@
     {
       "name": "python-3.14",
       "version": "3.14.7",
-      "source": {"kind": "manual", "note": "CPython, installed by uv from the version named here"},
+      "source": {
+        "kind": "manual",
+        "note": "CPython, installed by uv from the version named here"
+      },
       "within": "3.14.",
       "note": "the interpreter the test and build jobs run on; the proof jobs name only the 3.14 line (see floating)",
       "sites": [
@@ -18,400 +21,833 @@
     {
       "name": "python-3.12",
       "version": "3.12",
-      "source": {"kind": "manual", "note": "CPython line used to build ONNX Runtime from source"},
+      "source": {
+        "kind": "manual",
+        "note": "CPython line used to build ONNX Runtime from source"
+      },
       "within": "3.12.",
       "note": "the interpreter of the ONNX Runtime build recipe, separate from the 3.14 the product runs on",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"python\": \"{version}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"python\": \"{version}\""
+        }
       ]
     },
     {
       "name": "uv",
       "version": "0.12.8",
-      "source": {"kind": "github", "repo": "astral-sh/uv", "tag_prefix": ""},
+      "source": {
+        "kind": "github",
+        "repo": "astral-sh/uv",
+        "tag_prefix": ""
+      },
       "note": "the uv that CI installs; the lock file is read with --frozen everywhere",
       "sites": [
-        {"path": ".github/workflows/ci.yml", "pattern": "\n          version: \"{version}\"\n          enable-cache: true"}
+        {
+          "path": ".github/workflows/ci.yml",
+          "pattern": "\n          version: \"{version}\"\n          enable-cache: true"
+        }
       ]
     },
     {
       "name": "actions/checkout",
       "version": "7.0.1",
-      "values": {"commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"},
-      "source": {"kind": "github", "repo": "actions/checkout"},
+      "values": {
+        "commit": "3d3c42e5aac5ba805825da76410c181273ba90b1"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "actions/checkout"
+      },
       "sites": [
-        {"path": ".github/workflows/ci.yml", "pattern": "actions/checkout@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/ci.yml",
+          "pattern": "actions/checkout@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "astral-sh/setup-uv",
       "version": "10.3.1",
-      "values": {"commit": "18d369b23da25a81e9458561248e1aafff6a70fa"},
-      "source": {"kind": "github", "repo": "astral-sh/setup-uv"},
+      "values": {
+        "commit": "18d369b23da25a81e9458561248e1aafff6a70fa"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "astral-sh/setup-uv"
+      },
       "sites": [
-        {"path": ".github/workflows/ci.yml", "pattern": "astral-sh/setup-uv@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/ci.yml",
+          "pattern": "astral-sh/setup-uv@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "actions/setup-node",
       "version": "7.1.0",
-      "values": {"commit": "949feb2413d6458794dcd2491c4babbbce0c15c1"},
-      "source": {"kind": "github", "repo": "actions/setup-node"},
+      "values": {
+        "commit": "949feb2413d6458794dcd2491c4babbbce0c15c1"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "actions/setup-node"
+      },
       "sites": [
-        {"path": ".github/workflows/ci.yml", "pattern": "actions/setup-node@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/ci.yml",
+          "pattern": "actions/setup-node@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "actions/upload-artifact",
       "version": "7.0.2",
-      "values": {"commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"},
-      "source": {"kind": "github", "repo": "actions/upload-artifact"},
+      "values": {
+        "commit": "cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "actions/upload-artifact"
+      },
       "sites": [
-        {"path": ".github/workflows/ci.yml", "pattern": "actions/upload-artifact@{commit} # v{version}"}
+        {
+          "path": ".github/workflows/ci.yml",
+          "pattern": "actions/upload-artifact@{commit} # v{version}"
+        }
       ]
     },
     {
       "name": "hatchling",
       "version": "1.32.4",
-      "source": {"kind": "pypi", "package": "hatchling"},
+      "source": {
+        "kind": "pypi",
+        "package": "hatchling"
+      },
       "note": "the build backend of every workspace package",
       "sites": [
-        {"path": "packages/*/pyproject.toml", "pattern": "requires = [\"hatchling=={version}\"]"}
+        {
+          "path": "packages/*/pyproject.toml",
+          "pattern": "requires = [\"hatchling=={version}\"]"
+        }
       ]
     },
     {
       "name": "markdown-it-py",
       "version": "4.2.0",
-      "source": {"kind": "pypi", "package": "markdown-it-py"},
+      "source": {
+        "kind": "pypi",
+        "package": "markdown-it-py"
+      },
       "note": "the Markdown parser of the connectors package; the Graphify helper freezes an older one under markdown-it-py-graphify-helper",
       "sites": [
-        {"path": "packages/connectors/pyproject.toml", "pattern": "\"markdown-it-py=={version}\""},
-        {"path": "uv.lock", "pattern": "name = \"markdown-it-py\"\nversion = \"{version}\"", "sync": false}
+        {
+          "path": "packages/connectors/pyproject.toml",
+          "pattern": "\"markdown-it-py=={version}\""
+        },
+        {
+          "path": "uv.lock",
+          "pattern": "name = \"markdown-it-py\"\nversion = \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "pypdf",
-      "version": "6.21.2",
-      "source": {"kind": "pypi", "package": "pypdf"},
+      "version": "7.3.1",
+      "source": {
+        "kind": "pypi",
+        "package": "pypdf"
+      },
       "sites": [
-        {"path": "packages/connectors/pyproject.toml", "pattern": "\"pypdf=={version}\""},
-        {"path": "uv.lock", "pattern": "name = \"pypdf\"\nversion = \"{version}\"", "sync": false}
+        {
+          "path": "packages/connectors/pyproject.toml",
+          "pattern": "\"pypdf=={version}\""
+        },
+        {
+          "path": "uv.lock",
+          "pattern": "name = \"pypdf\"\nversion = \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "pyinstaller",
       "version": "6.22.3",
-      "source": {"kind": "pypi", "package": "pyinstaller"},
+      "source": {
+        "kind": "pypi",
+        "package": "pyinstaller"
+      },
       "note": "freezes the native executables; the native build refuses to run on any other version",
       "sites": [
-        {"path": "pyproject.toml", "pattern": "\"pyinstaller=={version}\""},
-        {"path": "uv.lock", "pattern": "name = \"pyinstaller\"\nversion = \"{version}\"", "sync": false},
-        {"path": "tools/open_brain_dev/base_native.py", "pattern": "importlib.metadata.version(\"pyinstaller\") != \"{version}\""},
-        {"path": "tests/release/test_embedding_distribution.py", "pattern": "{\"pyinstaller\": \"{version}\""}
+        {
+          "path": "pyproject.toml",
+          "pattern": "\"pyinstaller=={version}\""
+        },
+        {
+          "path": "uv.lock",
+          "pattern": "name = \"pyinstaller\"\nversion = \"{version}\"",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/base_native.py",
+          "pattern": "importlib.metadata.version(\"pyinstaller\") != \"{version}\""
+        },
+        {
+          "path": "tests/release/test_embedding_distribution.py",
+          "pattern": "{\"pyinstaller\": \"{version}\""
+        }
       ]
     },
     {
       "name": "pyinstaller-hooks-contrib",
       "version": "2026.9",
-      "source": {"kind": "pypi", "package": "pyinstaller-hooks-contrib"},
+      "source": {
+        "kind": "pypi",
+        "package": "pyinstaller-hooks-contrib"
+      },
       "sites": [
-        {"path": "pyproject.toml", "pattern": "\"pyinstaller-hooks-contrib=={version}\""},
-        {"path": "uv.lock", "pattern": "name = \"pyinstaller-hooks-contrib\"\nversion = \"{version}\"", "sync": false},
-        {"path": "tools/open_brain_dev/base_native.py", "pattern": "importlib.metadata.version(\"pyinstaller-hooks-contrib\") != \"{version}\""},
-        {"path": "tests/release/test_embedding_distribution.py", "pattern": "\"pyinstaller-hooks-contrib\": \"{version}\"}"}
+        {
+          "path": "pyproject.toml",
+          "pattern": "\"pyinstaller-hooks-contrib=={version}\""
+        },
+        {
+          "path": "uv.lock",
+          "pattern": "name = \"pyinstaller-hooks-contrib\"\nversion = \"{version}\"",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/base_native.py",
+          "pattern": "importlib.metadata.version(\"pyinstaller-hooks-contrib\") != \"{version}\""
+        },
+        {
+          "path": "tests/release/test_embedding_distribution.py",
+          "pattern": "\"pyinstaller-hooks-contrib\": \"{version}\"}"
+        }
       ]
     },
     {
       "name": "@types/node",
       "version": "22.15.17",
-      "source": {"kind": "npm", "package": "@types/node"},
+      "source": {
+        "kind": "npm",
+        "package": "@types/node"
+      },
       "note": "Node type definitions of the Obsidian plugin",
       "sites": [
-        {"path": "packages/obsidian-plugin/package.json", "pattern": "\"@types/node\": \"{version}\""},
-        {"path": "packages/obsidian-plugin/package-lock.json", "pattern": "\"node_modules/@types/node\": {\n      \"version\": \"{version}\"", "sync": false}
+        {
+          "path": "packages/obsidian-plugin/package.json",
+          "pattern": "\"@types/node\": \"{version}\""
+        },
+        {
+          "path": "packages/obsidian-plugin/package-lock.json",
+          "pattern": "\"node_modules/@types/node\": {\n      \"version\": \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "esbuild",
       "version": "0.28.2",
-      "source": {"kind": "npm", "package": "esbuild"},
+      "source": {
+        "kind": "npm",
+        "package": "esbuild"
+      },
       "note": "bundles the Obsidian plugin",
       "sites": [
-        {"path": "packages/obsidian-plugin/package.json", "pattern": "\"esbuild\": \"{version}\""},
-        {"path": "packages/obsidian-plugin/package-lock.json", "pattern": "\"node_modules/esbuild\": {\n      \"version\": \"{version}\"", "sync": false}
+        {
+          "path": "packages/obsidian-plugin/package.json",
+          "pattern": "\"esbuild\": \"{version}\""
+        },
+        {
+          "path": "packages/obsidian-plugin/package-lock.json",
+          "pattern": "\"node_modules/esbuild\": {\n      \"version\": \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "obsidian",
       "version": "1.13.1",
-      "source": {"kind": "npm", "package": "obsidian"},
+      "source": {
+        "kind": "npm",
+        "package": "obsidian"
+      },
       "note": "the Obsidian API type package the plugin compiles against",
       "sites": [
-        {"path": "packages/obsidian-plugin/package.json", "pattern": "\"obsidian\": \"{version}\""},
-        {"path": "packages/obsidian-plugin/package-lock.json", "pattern": "\"node_modules/obsidian\": {\n      \"version\": \"{version}\"", "sync": false}
+        {
+          "path": "packages/obsidian-plugin/package.json",
+          "pattern": "\"obsidian\": \"{version}\""
+        },
+        {
+          "path": "packages/obsidian-plugin/package-lock.json",
+          "pattern": "\"node_modules/obsidian\": {\n      \"version\": \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "typescript",
-      "version": "5.8.3",
-      "source": {"kind": "npm", "package": "typescript"},
+      "version": "7.0.2",
+      "source": {
+        "kind": "npm",
+        "package": "typescript"
+      },
       "sites": [
-        {"path": "packages/obsidian-plugin/package.json", "pattern": "\"typescript\": \"{version}\""},
-        {"path": "packages/obsidian-plugin/package-lock.json", "pattern": "\"node_modules/typescript\": {\n      \"version\": \"{version}\"", "sync": false}
+        {
+          "path": "packages/obsidian-plugin/package.json",
+          "pattern": "\"typescript\": \"{version}\""
+        },
+        {
+          "path": "packages/obsidian-plugin/package-lock.json",
+          "pattern": "\"node_modules/typescript\": {\n      \"version\": \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "vitest",
       "version": "5.0.5",
-      "source": {"kind": "npm", "package": "vitest"},
+      "source": {
+        "kind": "npm",
+        "package": "vitest"
+      },
       "sites": [
-        {"path": "packages/obsidian-plugin/package.json", "pattern": "\"vitest\": \"{version}\""},
-        {"path": "packages/obsidian-plugin/package-lock.json", "pattern": "\"node_modules/vitest\": {\n      \"version\": \"{version}\"", "sync": false}
+        {
+          "path": "packages/obsidian-plugin/package.json",
+          "pattern": "\"vitest\": \"{version}\""
+        },
+        {
+          "path": "packages/obsidian-plugin/package-lock.json",
+          "pattern": "\"node_modules/vitest\": {\n      \"version\": \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "obsidian-minimum-app",
       "version": "1.12.7",
-      "source": {"kind": "manual", "note": "the oldest Obsidian desktop app the plugin supports, a floor rather than a build input"},
+      "source": {
+        "kind": "manual",
+        "note": "the oldest Obsidian desktop app the plugin supports, a floor rather than a build input"
+      },
       "sites": [
-        {"path": "packages/obsidian-plugin/manifest.json", "pattern": "\"minAppVersion\": \"{version}\""}
+        {
+          "path": "packages/obsidian-plugin/manifest.json",
+          "pattern": "\"minAppVersion\": \"{version}\""
+        }
       ]
     },
     {
       "name": "chrome-minimum",
       "version": "127",
-      "source": {"kind": "manual", "note": "the oldest Chrome the browser extension supports, a floor rather than a build input"},
+      "source": {
+        "kind": "manual",
+        "note": "the oldest Chrome the browser extension supports, a floor rather than a build input"
+      },
       "sites": [
-        {"path": "packages/browser-extension/extension/manifest.json", "pattern": "\"minimum_chrome_version\": \"{version}\""}
+        {
+          "path": "packages/browser-extension/extension/manifest.json",
+          "pattern": "\"minimum_chrome_version\": \"{version}\""
+        }
       ]
     },
     {
       "name": "graphifyy",
       "version": "0.9.57",
-      "values": {"commit": "3f82bf7f837a07fb0f7668fbdbd5662801906942"},
-      "source": {"kind": "pypi", "package": "graphifyy"},
+      "values": {
+        "commit": "3f82bf7f837a07fb0f7668fbdbd5662801906942"
+      },
+      "source": {
+        "kind": "pypi",
+        "package": "graphifyy"
+      },
       "hold": "the helper ships this wheel with its hashes, a reviewed patch and the upstream commit; a move is planned work that regenerates all of them",
       "note": "the Graphify Markdown extractor frozen into the optional Graphify helper; commit is the upstream source the patch applies to",
       "sites": [
-        {"path": "release/open-brain-graphify/requirements.txt", "pattern": "graphifyy=={version} --hash", "sync": false},
-        {"path": "tools/nw0_graphify_probe/requirements.txt", "pattern": "graphifyy=={version} --hash", "sync": false},
-        {"path": "release/open-brain-graphify/src/helper_protocol.py", "pattern": "GRAPHIFY_VERSION = \"{version}\""},
-        {"path": "release/open-brain-graphify/src/helper_protocol.py", "pattern": "UPSTREAM_COMMIT = \"{commit}\""},
-        {"path": "packages/app/src/open_brain/services/graphify_projection.py", "pattern": "GRAPHIFY_VERSION = \"{version}\""},
-        {"path": "packages/app/src/open_brain/services/graphify_projection.py", "pattern": "GRAPHIFY_UPSTREAM_COMMIT = \"{commit}\""},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"graphifyy\": \"{version}\""},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"graphify_version\": \"{version}\""},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"upstream_commit\": \"{commit}\""}
+        {
+          "path": "release/open-brain-graphify/requirements.txt",
+          "pattern": "graphifyy=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/nw0_graphify_probe/requirements.txt",
+          "pattern": "graphifyy=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "release/open-brain-graphify/src/helper_protocol.py",
+          "pattern": "GRAPHIFY_VERSION = \"{version}\""
+        },
+        {
+          "path": "release/open-brain-graphify/src/helper_protocol.py",
+          "pattern": "UPSTREAM_COMMIT = \"{commit}\""
+        },
+        {
+          "path": "packages/app/src/open_brain/services/graphify_projection.py",
+          "pattern": "GRAPHIFY_VERSION = \"{version}\""
+        },
+        {
+          "path": "packages/app/src/open_brain/services/graphify_projection.py",
+          "pattern": "GRAPHIFY_UPSTREAM_COMMIT = \"{commit}\""
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"graphifyy\": \"{version}\""
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"graphify_version\": \"{version}\""
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"upstream_commit\": \"{commit}\""
+        }
       ]
     },
     {
       "name": "pyyaml",
       "version": "6.0.3",
-      "source": {"kind": "pypi", "package": "PyYAML"},
+      "source": {
+        "kind": "pypi",
+        "package": "PyYAML"
+      },
       "hold": "frozen into the Graphify helper with wheel hashes; moves with graphifyy as planned work",
       "sites": [
-        {"path": "release/open-brain-graphify/requirements.txt", "pattern": "PyYAML=={version} --hash", "sync": false},
-        {"path": "tools/nw0_graphify_probe/requirements.txt", "pattern": "PyYAML=={version} --hash", "sync": false},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"pyyaml\": \"{version}\""},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"parser_profile\": \"pyyaml-{version}-pure-python\""}
+        {
+          "path": "release/open-brain-graphify/requirements.txt",
+          "pattern": "PyYAML=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/nw0_graphify_probe/requirements.txt",
+          "pattern": "PyYAML=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"pyyaml\": \"{version}\""
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"parser_profile\": \"pyyaml-{version}-pure-python\""
+        }
       ]
     },
     {
       "name": "markdown-it-py-graphify-helper",
       "version": "4.0.0",
-      "source": {"kind": "pypi", "package": "markdown-it-py"},
+      "source": {
+        "kind": "pypi",
+        "package": "markdown-it-py"
+      },
       "hold": "frozen into the Graphify helper with wheel hashes; moves with graphifyy as planned work",
       "note": "the Markdown parser of the Graphify helper, kept apart from the newer markdown-it-py of the connectors package",
       "sites": [
-        {"path": "release/open-brain-graphify/requirements.txt", "pattern": "markdown-it-py=={version} --hash", "sync": false},
-        {"path": "tools/nw0_graphify_probe/requirements.txt", "pattern": "markdown-it-py=={version} --hash", "sync": false},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"markdown-it-py\": \"{version}\""}
+        {
+          "path": "release/open-brain-graphify/requirements.txt",
+          "pattern": "markdown-it-py=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/nw0_graphify_probe/requirements.txt",
+          "pattern": "markdown-it-py=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"markdown-it-py\": \"{version}\""
+        }
       ]
     },
     {
       "name": "mdurl",
       "version": "0.1.2",
-      "source": {"kind": "pypi", "package": "mdurl"},
+      "source": {
+        "kind": "pypi",
+        "package": "mdurl"
+      },
       "hold": "frozen into the Graphify helper with wheel hashes; moves with graphifyy as planned work",
       "sites": [
-        {"path": "release/open-brain-graphify/requirements.txt", "pattern": "mdurl=={version} --hash", "sync": false},
-        {"path": "tools/nw0_graphify_probe/requirements.txt", "pattern": "mdurl=={version} --hash", "sync": false},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"mdurl\": \"{version}\""}
+        {
+          "path": "release/open-brain-graphify/requirements.txt",
+          "pattern": "mdurl=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/nw0_graphify_probe/requirements.txt",
+          "pattern": "mdurl=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"mdurl\": \"{version}\""
+        }
       ]
     },
     {
       "name": "mdit-py-plugins",
       "version": "0.5.0",
-      "source": {"kind": "pypi", "package": "mdit-py-plugins"},
+      "source": {
+        "kind": "pypi",
+        "package": "mdit-py-plugins"
+      },
       "hold": "frozen into the Graphify helper with wheel hashes; moves with graphifyy as planned work",
       "sites": [
-        {"path": "release/open-brain-graphify/requirements.txt", "pattern": "mdit-py-plugins=={version} --hash", "sync": false},
-        {"path": "tools/nw0_graphify_probe/requirements.txt", "pattern": "mdit-py-plugins=={version} --hash", "sync": false},
-        {"path": "tools/open_brain_dev/graphify_native.py", "pattern": "\"mdit-py-plugins\": \"{version}\""}
+        {
+          "path": "release/open-brain-graphify/requirements.txt",
+          "pattern": "mdit-py-plugins=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/nw0_graphify_probe/requirements.txt",
+          "pattern": "mdit-py-plugins=={version} --hash",
+          "sync": false
+        },
+        {
+          "path": "tools/open_brain_dev/graphify_native.py",
+          "pattern": "\"mdit-py-plugins\": \"{version}\""
+        }
       ]
     },
     {
       "name": "onnxruntime",
       "version": "1.31.0",
-      "values": {"commit": "402979ac1bef89dcd55add41eaa7277c407599eb"},
-      "source": {"kind": "github", "repo": "microsoft/onnxruntime"},
+      "values": {
+        "commit": "402979ac1bef89dcd55add41eaa7277c407599eb"
+      },
+      "source": {
+        "kind": "github",
+        "repo": "microsoft/onnxruntime"
+      },
       "note": "built from source as static libraries for the embedding helper; the crate named ort-crate links the result",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"tag\": \"v{version}\""},
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"commit\": \"{commit}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"tag\": \"v{version}\""
+        },
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"commit\": \"{commit}\""
+        }
       ]
     },
     {
       "name": "numpy",
       "version": "2.3.4",
-      "source": {"kind": "pypi", "package": "numpy"},
+      "source": {
+        "kind": "pypi",
+        "package": "numpy"
+      },
       "note": "build-time package of the ONNX Runtime recipe",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"numpy=={version}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"numpy=={version}\""
+        }
       ]
     },
     {
       "name": "packaging",
       "version": "25.0",
-      "source": {"kind": "pypi", "package": "packaging"},
+      "source": {
+        "kind": "pypi",
+        "package": "packaging"
+      },
       "note": "build-time package of the ONNX Runtime recipe",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"packaging=={version}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"packaging=={version}\""
+        }
       ]
     },
     {
       "name": "wheel",
       "version": "0.45.1",
-      "source": {"kind": "pypi", "package": "wheel"},
+      "source": {
+        "kind": "pypi",
+        "package": "wheel"
+      },
       "note": "build-time package of the ONNX Runtime recipe",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"wheel=={version}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"wheel=={version}\""
+        }
       ]
     },
     {
       "name": "setuptools",
       "version": "80.9.0",
-      "source": {"kind": "pypi", "package": "setuptools"},
+      "source": {
+        "kind": "pypi",
+        "package": "setuptools"
+      },
       "note": "build-time package of the ONNX Runtime recipe",
       "sites": [
-        {"path": "tools/g4_embedding_probe/ort-build-recipe.json", "pattern": "\"setuptools=={version}\""}
+        {
+          "path": "tools/g4_embedding_probe/ort-build-recipe.json",
+          "pattern": "\"setuptools=={version}\""
+        }
       ]
     },
     {
       "name": "ort-crate",
       "version": "2.0.0-rc.14",
-      "source": {"kind": "manual", "note": "a Rust crate on crates.io, which pins.py has no source for"},
+      "source": {
+        "kind": "manual",
+        "note": "a Rust crate on crates.io, which pins.py has no source for"
+      },
       "note": "the Rust binding to ONNX Runtime in the embedding helper, pinned to the api-31 level of onnxruntime 1.31",
       "sites": [
-        {"path": "release/open-brain-embedding/Cargo.toml", "pattern": "ort = { version = \"={version}\""},
-        {"path": "release/open-brain-embedding/Cargo.lock", "pattern": "name = \"ort\"\nversion = \"{version}\"", "sync": false}
+        {
+          "path": "release/open-brain-embedding/Cargo.toml",
+          "pattern": "ort = { version = \"={version}\""
+        },
+        {
+          "path": "release/open-brain-embedding/Cargo.lock",
+          "pattern": "name = \"ort\"\nversion = \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "tokenizers-crate",
       "version": "0.22.1",
-      "source": {"kind": "manual", "note": "a Rust crate on crates.io, which pins.py has no source for"},
+      "source": {
+        "kind": "manual",
+        "note": "a Rust crate on crates.io, which pins.py has no source for"
+      },
       "note": "the tokenizer of the embedding helper; the same build is named in the model profile",
       "sites": [
-        {"path": "release/open-brain-embedding/Cargo.toml", "pattern": "tokenizers = { version = \"={version}\""},
-        {"path": "release/open-brain-embedding/Cargo.lock", "pattern": "name = \"tokenizers\"\nversion = \"{version}\"", "sync": false}
+        {
+          "path": "release/open-brain-embedding/Cargo.toml",
+          "pattern": "tokenizers = { version = \"={version}\""
+        },
+        {
+          "path": "release/open-brain-embedding/Cargo.lock",
+          "pattern": "name = \"tokenizers\"\nversion = \"{version}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "all-minilm-l6-v2",
-      "values": {"revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"},
-      "source": {"kind": "manual", "note": "a Hugging Face model revision for sentence-transformers/all-MiniLM-L6-v2"},
+      "values": {
+        "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a Hugging Face model revision for sentence-transformers/all-MiniLM-L6-v2"
+      },
       "note": "the embedding model; the file sizes and hashes beside the revision are regenerated with it",
       "sites": [
-        {"path": "tools/g4_embedding_probe/assets.json", "pattern": "\"repository\": \"sentence-transformers/all-MiniLM-L6-v2\",\n      \"revision\": \"{revision}\"", "sync": false},
-        {"path": "tools/g4_embedding_probe/reference-assets.json", "pattern": "\"repository\": \"sentence-transformers/all-MiniLM-L6-v2\",\n      \"revision\": \"{revision}\"", "sync": false}
+        {
+          "path": "tools/g4_embedding_probe/assets.json",
+          "pattern": "\"repository\": \"sentence-transformers/all-MiniLM-L6-v2\",\n      \"revision\": \"{revision}\"",
+          "sync": false
+        },
+        {
+          "path": "tools/g4_embedding_probe/reference-assets.json",
+          "pattern": "\"repository\": \"sentence-transformers/all-MiniLM-L6-v2\",\n      \"revision\": \"{revision}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "bge-small-en-v1.5",
-      "values": {"revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"},
-      "source": {"kind": "manual", "note": "a Hugging Face model revision for BAAI/bge-small-en-v1.5"},
+      "values": {
+        "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a Hugging Face model revision for BAAI/bge-small-en-v1.5"
+      },
       "note": "a reference model the embedding probe compares against; not shipped",
       "sites": [
-        {"path": "tools/g4_embedding_probe/reference-assets.json", "pattern": "\"repository\": \"BAAI/bge-small-en-v1.5\",\n      \"revision\": \"{revision}\"", "sync": false}
+        {
+          "path": "tools/g4_embedding_probe/reference-assets.json",
+          "pattern": "\"repository\": \"BAAI/bge-small-en-v1.5\",\n      \"revision\": \"{revision}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "managed-openai-api-model",
-      "labels": {"model": "gpt-6-astra"},
-      "source": {"kind": "manual", "note": "a model id chosen by this repository"},
+      "labels": {
+        "model": "gpt-6-astra"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a model id chosen by this repository"
+      },
       "note": "the default model when the managed provider is the OpenAI API",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/managed_providers.py", "pattern": "DEFAULT_MODELS = MappingProxyType(\n    {\n        ManagedProvider.OPENAI_API: \"{model}\""},
-        {"path": "packages/app/tests/unit/test_managed_providers.py", "pattern": "\"{model}\",\n            \"api.openai.com\""},
-        {"path": "tools/nw0_api_probe/payload/test_async_transport.py.txt", "pattern": "\"openai_api\": \"{model}\"", "sync": false}
+        {
+          "path": "packages/app/src/open_brain/services/managed_providers.py",
+          "pattern": "DEFAULT_MODELS = MappingProxyType(\n    {\n        ManagedProvider.OPENAI_API: \"{model}\""
+        },
+        {
+          "path": "packages/app/tests/unit/test_managed_providers.py",
+          "pattern": "\"{model}\",\n            \"api.openai.com\""
+        },
+        {
+          "path": "tools/nw0_api_probe/payload/test_async_transport.py.txt",
+          "pattern": "\"openai_api\": \"{model}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "managed-anthropic-api-model",
-      "labels": {"model": "claude-sonnet-4-6"},
-      "source": {"kind": "manual", "note": "a model id chosen by this repository"},
+      "labels": {
+        "model": "claude-sonnet-4-6"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a model id chosen by this repository"
+      },
       "note": "the default model when the managed provider is the Anthropic API",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/managed_providers.py", "pattern": "\n        ManagedProvider.ANTHROPIC_API: \"{model}\",\n        ManagedProvider.CLAUDE_SUBSCRIPTION"},
-        {"path": "packages/app/tests/unit/test_managed_providers.py", "pattern": "\"{model}\",\n            \"api.anthropic.com\""},
-        {"path": "tools/nw0_api_probe/payload/test_async_transport.py.txt", "pattern": "\"anthropic_api\": \"{model}\"", "sync": false}
+        {
+          "path": "packages/app/src/open_brain/services/managed_providers.py",
+          "pattern": "\n        ManagedProvider.ANTHROPIC_API: \"{model}\",\n        ManagedProvider.CLAUDE_SUBSCRIPTION"
+        },
+        {
+          "path": "packages/app/tests/unit/test_managed_providers.py",
+          "pattern": "\"{model}\",\n            \"api.anthropic.com\""
+        },
+        {
+          "path": "tools/nw0_api_probe/payload/test_async_transport.py.txt",
+          "pattern": "\"anthropic_api\": \"{model}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "managed-claude-subscription-model",
-      "labels": {"model": "claude-sonnet-4-6"},
-      "source": {"kind": "manual", "note": "a model id chosen by this repository"},
+      "labels": {
+        "model": "claude-sonnet-4-6"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a model id chosen by this repository"
+      },
       "note": "the default model when the managed provider is the Claude subscription client; it has the same id as the Anthropic API default but is a separate choice",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/managed_providers.py", "pattern": "ManagedProvider.CLAUDE_SUBSCRIPTION: \"{model}\",\n        ManagedProvider.GEMINI_API"},
-        {"path": "packages/app/tests/unit/test_managed_providers.py", "pattern": "assert model == \"{model}\""}
+        {
+          "path": "packages/app/src/open_brain/services/managed_providers.py",
+          "pattern": "ManagedProvider.CLAUDE_SUBSCRIPTION: \"{model}\",\n        ManagedProvider.GEMINI_API"
+        },
+        {
+          "path": "packages/app/tests/unit/test_managed_providers.py",
+          "pattern": "assert model == \"{model}\""
+        }
       ]
     },
     {
       "name": "managed-gemini-api-model",
-      "labels": {"model": "gemini-2.5-flash"},
-      "source": {"kind": "manual", "note": "a model id chosen by this repository"},
+      "labels": {
+        "model": "gemini-2.5-flash"
+      },
+      "source": {
+        "kind": "manual",
+        "note": "a model id chosen by this repository"
+      },
       "note": "the default model when the managed provider is the Gemini API",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/managed_providers.py", "pattern": "ManagedProvider.GEMINI_API: \"{model}\",\n    }\n)"},
-        {"path": "packages/app/tests/unit/test_managed_providers.py", "pattern": "\"{model}\",\n            \"generativelanguage.googleapis.com\""},
-        {"path": "packages/app/tests/unit/test_managed_providers.py", "pattern": "\"/v1beta/models/{model}:generateContent\""},
-        {"path": "tools/nw0_api_probe/payload/test_async_transport.py.txt", "pattern": "\"gemini_api\": \"{model}\"", "sync": false}
+        {
+          "path": "packages/app/src/open_brain/services/managed_providers.py",
+          "pattern": "ManagedProvider.GEMINI_API: \"{model}\",\n    }\n)"
+        },
+        {
+          "path": "packages/app/tests/unit/test_managed_providers.py",
+          "pattern": "\"{model}\",\n            \"generativelanguage.googleapis.com\""
+        },
+        {
+          "path": "packages/app/tests/unit/test_managed_providers.py",
+          "pattern": "\"/v1beta/models/{model}:generateContent\""
+        },
+        {
+          "path": "tools/nw0_api_probe/payload/test_async_transport.py.txt",
+          "pattern": "\"gemini_api\": \"{model}\"",
+          "sync": false
+        }
       ]
     },
     {
       "name": "claude-code-managed-provider",
       "version": "2.1.265",
-      "source": {"kind": "manual", "note": "the Claude Code command-line client; no source here publishes it"},
+      "source": {
+        "kind": "manual",
+        "note": "the Claude Code command-line client; no source here publishes it"
+      },
       "note": "the one Claude Code build whose policy evidence the managed Claude subscription provider accepts",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/managed_providers.py", "pattern": "CLAUDE_CLIENT_VERSION = \"{version}\""}
+        {
+          "path": "packages/app/src/open_brain/services/managed_providers.py",
+          "pattern": "CLAUDE_CLIENT_VERSION = \"{version}\""
+        }
       ]
     },
     {
       "name": "claude-code-agent-setup",
       "version": "2.1.300",
-      "source": {"kind": "manual", "note": "the Claude Code command-line client; no source here publishes it"},
+      "source": {
+        "kind": "manual",
+        "note": "the Claude Code command-line client; no source here publishes it"
+      },
       "note": "the Claude Code build in the supported matrix of agent setup; a different pin from claude-code-managed-provider",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/agent_settings_observation.py", "pattern": "VERSIONS = {\"claude-code\": \"{version}\""},
-        {"path": "packages/app/tests/unit/test_w2_settings_feasibility.py", "pattern": "VERSIONS = {\"claude\": \"{version}\""},
-        {"path": "docs/agent-setup.md", "pattern": "and Claude Code `{version}` on"},
-        {"path": "docs/integrations/slack-decision-recall.md", "pattern": "or Claude Code `{version}`, macOS"},
-        {"path": "docs/integrations/slack-decision-recall.md", "pattern": "--project-dir /absolute/private/recall-project --client-version {version}"}
+        {
+          "path": "packages/app/src/open_brain/services/agent_settings_observation.py",
+          "pattern": "VERSIONS = {\"claude-code\": \"{version}\""
+        },
+        {
+          "path": "packages/app/tests/unit/test_w2_settings_feasibility.py",
+          "pattern": "VERSIONS = {\"claude\": \"{version}\""
+        },
+        {
+          "path": "docs/agent-setup.md",
+          "pattern": "and Claude Code `{version}` on"
+        },
+        {
+          "path": "docs/integrations/slack-decision-recall.md",
+          "pattern": "or Claude Code `{version}`, macOS"
+        },
+        {
+          "path": "docs/integrations/slack-decision-recall.md",
+          "pattern": "--project-dir /absolute/private/recall-project --client-version {version}"
+        }
       ]
     },
     {
       "name": "codex-cli",
       "version": "0.162.1",
-      "source": {"kind": "manual", "note": "the Codex command-line client; no source here publishes it"},
+      "source": {
+        "kind": "manual",
+        "note": "the Codex command-line client; no source here publishes it"
+      },
       "note": "the Codex build in the supported matrix of agent setup",
       "sites": [
-        {"path": "packages/app/src/open_brain/services/agent_settings_observation.py", "pattern": "\"codex\": \"{version}\"}"},
-        {"path": "packages/app/tests/unit/test_w2_settings_feasibility.py", "pattern": "\"codex\": \"{version}\"}"},
-        {"path": "docs/agent-setup.md", "pattern": "supports Codex CLI `{version}` and"},
-        {"path": "docs/integrations/slack-decision-recall.md", "pattern": "standalone Codex CLI `{version}` or"}
+        {
+          "path": "packages/app/src/open_brain/services/agent_settings_observation.py",
+          "pattern": "\"codex\": \"{version}\"}"
+        },
+        {
+          "path": "packages/app/tests/unit/test_w2_settings_feasibility.py",
+          "pattern": "\"codex\": \"{version}\"}"
+        },
+        {
+          "path": "docs/agent-setup.md",
+          "pattern": "supports Codex CLI `{version}` and"
+        },
+        {
+          "path": "docs/integrations/slack-decision-recall.md",
+          "pattern": "standalone Codex CLI `{version}` or"
+        }
       ]
     }
   ],
